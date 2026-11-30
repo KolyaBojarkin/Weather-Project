@@ -18,13 +18,13 @@ class WeatherApp(QWidget):
         self.cards_layout.setContentsMargins(5, 5, 5, 5)
         self.cards_layout.setSpacing(10)
         cities = [
-            ("Дніпро", "11"),
-            ("Київ", "14"),
-            ("Братислава", "9"),
-            ("Варшава", "15"),
-            ("Рим", "24"),
-            ("Лондон", "12"),
-            ("Париж", "18")
+            ("Дніпро", "11°C"),
+            ("Київ", "14°C"),
+            ("Братислава", "9°C"),
+            ("Варшава", "15°C"),
+            ("Рим", "24°C"),
+            ("Лондон", "12°C"),
+            ("Париж", "18°C")
         ]
         for city, temperature in cities:
             card = QFrame()
