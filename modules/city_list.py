@@ -1,4 +1,5 @@
-from PyQt6.QtCore import Qt
+
+from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtWidgets import QFrame, QWidget, QScrollArea, QVBoxLayout
 
 from .city_card import CityCard
@@ -6,6 +7,8 @@ from .cities import cities
 
 
 class CityList(QFrame):
+    city_selected = pyqtSignal(tuple)
+
     def __init__(self, parent=None):
         super().__init__(parent)
 
@@ -22,7 +25,6 @@ class CityList(QFrame):
         self.scroll_area.setVerticalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
-
         self.scroll_area.setHorizontalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
@@ -66,3 +68,5 @@ class CityList(QFrame):
                 )
             else:
                 self.city_cards[i].city_label.setText(cities[i][0])
+
+        self.city_selected.emit(cities[index])

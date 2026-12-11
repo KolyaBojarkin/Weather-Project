@@ -1,8 +1,7 @@
 from PyQt6.QtWidgets import QWidget
 
 from .city_list import CityList
-from .panels import WeatherPanels
-
+from .panels import Panels
 
 class WeatherApp(QWidget):
     def __init__(self):
@@ -13,7 +12,8 @@ class WeatherApp(QWidget):
         self.setStyleSheet("background-color: black;")
 
         self.city_list = CityList(self)
-        self.panels = WeatherPanels(self)
+        self.panels = Panels(self)
+        self.city_list.city_selected.connect(self.panels.update_city)
 
 
 window = WeatherApp()
