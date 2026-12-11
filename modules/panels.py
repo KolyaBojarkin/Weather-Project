@@ -10,7 +10,6 @@ ASSETS = Path(__file__).resolve().parent.parent / "assets"
 class Panels:
     def __init__(self, parent):
 
-        # Верхняя панель
         self.top_panel = QFrame(parent)
         self.top_panel.setGeometry(295, 10, 595, 40)
         self.top_panel.setStyleSheet(
@@ -28,7 +27,6 @@ class Panels:
             "border: none; border-radius: 6px; padding-left: 8px;"
         )
 
-        # Левая панель
         self.middle_left_panel = QFrame(parent)
         self.middle_left_panel.setGeometry(295, 60, 292, 235)
         self.middle_left_panel.setStyleSheet(
@@ -62,7 +60,6 @@ class Panels:
         self.min_max.setGeometry(0, 195, 292, 25)
         self.min_max.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        # Правая панель
         self.middle_right_panel = QFrame(parent)
         self.middle_right_panel.setGeometry(598, 60, 292, 235)
         self.middle_right_panel.setStyleSheet(
@@ -97,43 +94,17 @@ class Panels:
         self.clock_label.setGeometry(0, 32, 122, 40)
         self.clock_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        # Нижняя панель
         self.bottom_panel = QFrame(parent)
         self.bottom_panel.setGeometry(295, 305, 595, 290)
         self.bottom_panel.setStyleSheet(
-            "background-color: #A2CFDE; border-radius: 12px;"
+            "background-color: #D97706;"
         )
 
-        self.forecast_title = QLabel(
-            "Хмарна погода до кінця дня", self.bottom_panel
-        )
-        self.forecast_title.setGeometry(15, 10, 560, 25)
-
-        times = ["Зараз", "16", "17", "18", "19", "20"]
-        icons = ["02d", "02d", "03d", "04d", "05d", "01n"]
-
-        for i in range(6):
-            x = 12 + i * 96
-
-            time = QLabel(times[i], self.bottom_panel)
-            time.setGeometry(x, 65, 75, 25)
-            time.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-            icon = QLabel(self.bottom_panel)
-            icon.setGeometry(x + 5, 110, 65, 65)
-
-            pixmap = QPixmap(str(ASSETS / f"{icons[i]}.png"))
-            if not pixmap.isNull():
-                icon.setPixmap(
-                    pixmap.scaled(55, 55, Qt.AspectRatioMode.KeepAspectRatio)
-                )
-
-        # Общий стиль текста
         for widget in [
             self.settings, self.location, self.city,
             self.temperature, self.description, self.min_max,
             self.today, self.day, self.date,
-            self.clock_label, self.forecast_title
+            self.clock_label
         ]:
             widget.setStyleSheet(
                 "color: white; background: transparent; font-size: 15px;"
@@ -180,4 +151,3 @@ class Panels:
                     Qt.AspectRatioMode.KeepAspectRatio
                 )
             )
-
