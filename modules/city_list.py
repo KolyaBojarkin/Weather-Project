@@ -1,6 +1,5 @@
-
 from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtWidgets import QFrame, QWidget, QScrollArea, QVBoxLayout
+from PyQt6.QtWidgets import QFrame, QWidget, QScrollArea, QVBoxLayout, QPushButton
 
 from .city_card import CityCard
 from .cities import cities
@@ -8,18 +7,22 @@ from .cities import cities
 
 class CityList(QFrame):
     city_selected = pyqtSignal(tuple)
+    theme_changed = pyqtSignal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
 
+        self.dark_theme = True
+
         self.setGeometry(10, 10, 275, 600)
-        self.setStyleSheet("""
-            background-color: #79B9D2;
-            border-radius: 12px;
-        """)
+
+        self.theme_button = QPushButton("☼", self)
+        self.theme_button.setGeometry(225, 12, 30, 20)
+        self.theme_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.theme_button.clicked.connect(self.toggle_theme)
 
         self.scroll_area = QScrollArea(self)
-        self.scroll_area.setGeometry(10, 10, 255, 580)
+        self.scroll_area.setGeometry(10, 40, 255, 550)
         self.scroll_area.setWidgetResizable(True)
 
         self.scroll_area.setVerticalScrollBarPolicy(
@@ -56,7 +59,57 @@ class CityList(QFrame):
         self.cards_layout.addStretch()
         self.scroll_area.setWidget(self.scroll_content)
 
+        self.apply_theme(True)
         self.select_city(0)
+
+    def toggle_theme(self):
+        self.dark_theme = not self.dark_theme
+        self.apply_theme(self.dark_theme)
+        self.theme_changed.emit()
+
+    def apply_theme(self, dark_theme):
+        self.dark_theme = dark_theme
+
+        if dark_theme:
+            self.setStyleSheet("""
+                QFrame {
+                    background-color: #394751;
+                    border-radius: 12px;
+                }
+            """)
+
+            self.theme_button.setText("☼")
+            self.theme_button.setStyleSheet("""
+                QPushButton {
+                    background-color: #26343D;
+                    color: white;
+                    border: none;
+                    border-radius: 10px;
+                    font-size: 13px;
+                }
+            """)
+
+        else:
+            self.setStyleSheet("""
+                QFrame {
+                    background-color: rgba(116, 128, 82, 0.72);
+                    border-radius: 12px;
+                }
+            """)
+
+            self.theme_button.setText("☾")
+            self.theme_button.setStyleSheet("""
+                QPushButton {
+                    background-color: #C7D17A;
+                    color: #3C4522;
+                    border: none;
+                    border-radius: 10px;
+                    font-size: 13px;
+                }
+            """)
+
+        for card in self.city_cards:
+            card.apply_theme(dark_theme)
 
     def select_city(self, index):
         for i in range(len(self.city_cards)):

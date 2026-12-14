@@ -12,26 +12,16 @@ class Panels:
 
         self.top_panel = QFrame(parent)
         self.top_panel.setGeometry(295, 10, 595, 40)
-        self.top_panel.setStyleSheet(
-            "background-color: #78BBD0; border-radius: 12px;"
-        )
 
-        self.settings = QLabel("⚙  Налаштування", self.top_panel)
+        self.settings = QLabel("Налаштування", self.top_panel)
         self.settings.setGeometry(15, 5, 200, 30)
 
         self.search = QLineEdit(self.top_panel)
         self.search.setGeometry(365, 5, 215, 30)
         self.search.setPlaceholderText("Пошук")
-        self.search.setStyleSheet(
-            "background-color: #559DBA; color: white;"
-            "border: none; border-radius: 6px; padding-left: 8px;"
-        )
 
         self.middle_left_panel = QFrame(parent)
         self.middle_left_panel.setGeometry(295, 60, 292, 235)
-        self.middle_left_panel.setStyleSheet(
-            "background-color: #A2CFDE; border-radius: 12px;"
-        )
 
         self.location = QLabel("➤  Поточна позиція", self.middle_left_panel)
         self.location.setGeometry(15, 10, 260, 25)
@@ -62,9 +52,6 @@ class Panels:
 
         self.middle_right_panel = QFrame(parent)
         self.middle_right_panel.setGeometry(598, 60, 292, 235)
-        self.middle_right_panel.setStyleSheet(
-            "background-color: #559DBA; border-radius: 12px;"
-        )
 
         self.today = QLabel("Сьогодні", self.middle_right_panel)
         self.today.setGeometry(15, 10, 260, 25)
@@ -84,9 +71,6 @@ class Panels:
 
         self.clock = QFrame(self.middle_right_panel)
         self.clock.setGeometry(85, 110, 122, 110)
-        self.clock.setStyleSheet(
-            "background-color: #387F9D; border-radius: 55px;"
-        )
 
         self.clock_label = QLabel(
             QTime.currentTime().toString("HH:mm"), self.clock
@@ -96,30 +80,81 @@ class Panels:
 
         self.bottom_panel = QFrame(parent)
         self.bottom_panel.setGeometry(295, 305, 595, 290)
+
+        self.apply_theme(True)
+
+    def apply_theme(self, dark_theme):
+
+        if dark_theme:
+            top = "#343D45"
+            left = "#394751"
+            right = "#293740"
+            bottom = "#343D45"
+            clock = "#202A32"
+            text = "white"
+            muted_text = "white"
+            search = "#465661"
+            search_text = "white"
+
+        else:
+            top = "#C4CE76"
+            left = "#929F60"
+            right = "#A8B367"
+            bottom = "#A6B165"
+            clock = "#8E9953"
+            text = "#F8FAEE"
+            muted_text = "#E3E9C6"
+            search = "#D7E08C"
+            search_text = "#4D562B"
+
+        self.top_panel.setStyleSheet(
+            f"background-color: {top}; border-radius: 12px;"
+        )
+
+        self.middle_left_panel.setStyleSheet(
+            f"background-color: {left}; border-radius: 12px;"
+        )
+
+        self.middle_right_panel.setStyleSheet(
+            f"background-color: {right}; border-radius: 12px;"
+        )
+
         self.bottom_panel.setStyleSheet(
-            "background-color: #D97706;"
+            f"background-color: {bottom}; border-radius: 12px;"
+        )
+
+        self.clock.setStyleSheet(
+            f"background-color: {clock}; border-radius: 55px;"
+        )
+
+        self.search.setStyleSheet(
+            f"background-color: {search}; color: {search_text};"
+            "border: none; border-radius: 6px; padding-left: 8px;"
         )
 
         for widget in [
             self.settings, self.location, self.city,
-            self.temperature, self.description, self.min_max,
-            self.today, self.day, self.date,
-            self.clock_label
+            self.temperature, self.description,
+            self.today, self.day, self.date, self.clock_label
         ]:
             widget.setStyleSheet(
-                "color: white; background: transparent; font-size: 15px;"
+                f"color: {text}; background: transparent; font-size: 15px;"
             )
 
+        self.min_max.setStyleSheet(
+            f"color: {muted_text}; background: transparent; font-size: 13px;"
+        )
+
         self.city.setStyleSheet(
-            "color: white; background: transparent; font-size: 30px;"
+            f"color: {text}; background: transparent; font-size: 30px;"
         )
 
         self.temperature.setStyleSheet(
-            "color: white; background: transparent; font-size: 55px;"
+            f"color: {text}; background: transparent; font-size: 55px;"
         )
 
         self.clock_label.setStyleSheet(
-            "color: white; background: transparent; font-size: 24px;"
+            f"color: {text}; background: transparent; font-size: 24px;"
         )
 
     def update_city(self, city_data):
