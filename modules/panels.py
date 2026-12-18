@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit
@@ -13,12 +14,12 @@ class Panels:
         self.top_panel = QFrame(parent)
         self.top_panel.setGeometry(295, 10, 595, 40)
 
-        self.settings = QLabel("Налаштування", self.top_panel)
+        self.settings = QLabel(" Налаштування", self.top_panel)
         self.settings.setGeometry(15, 5, 200, 30)
 
         self.search = QLineEdit(self.top_panel)
         self.search.setGeometry(365, 5, 215, 30)
-        self.search.setPlaceholderText("Пошук")
+        self.search.setPlaceholderText("⌕  Пошук")
 
         self.middle_left_panel = QFrame(parent)
         self.middle_left_panel.setGeometry(295, 60, 292, 235)
@@ -97,26 +98,45 @@ class Panels:
             search_text = "white"
 
         else:
-            top = "#C4CE76"
-            left = "#929F60"
-            right = "#A8B367"
+            top = "rgba(220, 211, 104, 0.45)"
+            left = "rgba(150, 159, 98, 0.65)"
+            right = "rgba(190, 183, 93, 0.48)"
             bottom = "#A6B165"
-            clock = "#8E9953"
+            clock = "rgba(105, 112, 65, 0.55)"
             text = "#F8FAEE"
             muted_text = "#E3E9C6"
-            search = "#D7E08C"
-            search_text = "#4D562B"
+            search = "rgba(133, 132, 55, 0.35)"
+            search_text = "#F8FAEE"
 
         self.top_panel.setStyleSheet(
-            f"background-color: {top}; border-radius: 12px;"
+            f"""
+            background: {top};
+            border-radius: 12px;
+            """
         )
 
+        if not dark_theme:
+            self.top_panel.setStyleSheet("""
+                background: qlineargradient(
+                    x1: 0, y1: 0, x2: 1, y2: 0,
+                    stop: 0 rgba(192, 187, 91, 0.35),
+                    stop: 1 rgba(239, 222, 89, 0.65)
+                );
+                border-radius: 12px;
+            """)
+
         self.middle_left_panel.setStyleSheet(
-            f"background-color: {left}; border-radius: 12px;"
+            f"""
+            background-color: {left};
+            border-radius: 12px;
+            """
         )
 
         self.middle_right_panel.setStyleSheet(
-            f"background-color: {right}; border-radius: 12px;"
+            f"""
+            background-color: {right};
+            border-radius: 12px;
+            """
         )
 
         self.bottom_panel.setStyleSheet(

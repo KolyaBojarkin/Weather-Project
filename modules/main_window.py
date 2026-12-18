@@ -1,3 +1,4 @@
+
 from PyQt6.QtWidgets import QWidget
 
 from .city_list import CityList
@@ -32,11 +33,11 @@ class WeatherApp(QWidget):
         else:
             self.setStyleSheet("""
                 QWidget {
-                    background-color: qlineargradient(
+                    background: qlineargradient(
                         x1: 0, y1: 0, x2: 1, y2: 1,
-                        stop: 0 #6A7C76,
-                        stop: 0.45 #A7B473,
-                        stop: 1 #E2DF82
+                        stop: 0 #E8D96D,
+                        stop: 0.45 #D8D98A,
+                        stop: 1 #9ED6D0
                     );
                 }
             """)
