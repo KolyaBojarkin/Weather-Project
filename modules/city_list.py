@@ -1,3 +1,4 @@
+
 from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtWidgets import QFrame, QWidget, QScrollArea, QVBoxLayout, QPushButton
 
@@ -14,35 +15,43 @@ class CityList(QFrame):
 
         self.dark_theme = False
 
-        self.setGeometry(10, 10, 275, 600)
+        self.setGeometry(0, 0, 285, 620)
 
         self.theme_button = QPushButton("☾", self)
-        self.theme_button.setGeometry(225, 12, 30, 20)
+        self.theme_button.setGeometry(245, 12, 35, 20)
         self.theme_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.theme_button.clicked.connect(self.toggle_theme)
 
         self.scroll_area = QScrollArea(self)
-        self.scroll_area.setGeometry(10, 35, 255, 555)
+        self.scroll_area.setGeometry(10, 55, 265, 550)
         self.scroll_area.setWidgetResizable(True)
 
         self.scroll_area.setVerticalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
+
         self.scroll_area.setHorizontalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
 
         self.scroll_area.setStyleSheet("""
-            border: none;
-            background: transparent;
+            QScrollArea {
+                border: none;
+                background: transparent;
+            }
         """)
 
         self.scroll_content = QWidget()
-        self.scroll_content.setStyleSheet("background: transparent;")
+        self.scroll_content.setStyleSheet(
+            "background: transparent;"
+        )
 
         self.cards_layout = QVBoxLayout(self.scroll_content)
         self.cards_layout.setContentsMargins(5, 5, 5, 5)
-        self.cards_layout.setSpacing(5)
+        self.cards_layout.setSpacing(2)
+        self.cards_layout.setAlignment(
+            Qt.AlignmentFlag.AlignTop
+        )
 
         self.city_cards = []
 
@@ -56,7 +65,6 @@ class CityList(QFrame):
             self.city_cards.append(card)
             self.cards_layout.addWidget(card)
 
-        self.cards_layout.addStretch()
         self.scroll_area.setWidget(self.scroll_content)
 
         self.apply_theme(False)
@@ -64,6 +72,7 @@ class CityList(QFrame):
 
     def toggle_theme(self):
         self.dark_theme = not self.dark_theme
+
         self.apply_theme(self.dark_theme)
         self.theme_changed.emit()
 
@@ -72,13 +81,12 @@ class CityList(QFrame):
 
         if dark_theme:
             self.setStyleSheet("""
-                QFrame {
-                    background-color: #394751;
-                    border-radius: 12px;
-                }
+                background-color: #394751;
+                border-radius: 0px;
             """)
 
             self.theme_button.setText("☼")
+
             self.theme_button.setStyleSheet("""
                 QPushButton {
                     background-color: #26343D;
@@ -91,18 +99,17 @@ class CityList(QFrame):
 
         else:
             self.setStyleSheet("""
-                QFrame {
-                    background: qlineargradient(
-                        x1: 0, y1: 0, x2: 1, y2: 1,
-                        stop: 0 #89936C,
-                        stop: 0.5 #718D83,
-                        stop: 1 #6CA8A8
-                    );
-                    border-radius: 12px;
-                }
+                background: qlineargradient(
+                    x1: 0, y1: 0, x2: 1, y2: 1,
+                    stop: 0 #89936C,
+                    stop: 0.5 #718D83,
+                    stop: 1 #6CA8A8
+                );
+                border-radius: 0px;
             """)
 
             self.theme_button.setText("☾")
+
             self.theme_button.setStyleSheet("""
                 QPushButton {
                     background-color: rgba(240, 241, 190, 0.75);
@@ -117,14 +124,14 @@ class CityList(QFrame):
             card.apply_theme(dark_theme)
 
     def select_city(self, index):
-        for i in range(len(self.city_cards)):
-            self.city_cards[i].setChecked(i == index)
+        for i, card in enumerate(self.city_cards):
+            card.setChecked(i == index)
 
             if i == index:
-                self.city_cards[i].city_label.setText(
+                card.city_label.setText(
                     "➤  " + cities[i][0]
                 )
             else:
-                self.city_cards[i].city_label.setText(cities[i][0])
+                card.city_label.setText(cities[i][0])
 
         self.city_selected.emit(cities[index])
